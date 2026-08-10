@@ -24,6 +24,14 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:5173"
     environment: str = "development"
 
+    # Curators who may add media links. Comma-separated emails.
+    #
+    # An env var rather than a database role: the list is tiny, changes rarely,
+    # and keeping it out of the database means a write to `users` can never
+    # escalate someone to curator. The email is taken from the validated
+    # Supabase token, never from the request body.
+    admin_emails: str = ""
+
     @property
     def origins(self) -> list[str]:
         return [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
@@ -31,6 +39,10 @@ class Settings(BaseSettings):
     @property
     def supabase_configured(self) -> bool:
         return bool(self.supabase_url and self.supabase_service_key)
+
+    @property
+    def admins(self) -> set[str]:
+        return {e.strip().lower() for e in self.admin_emails.split(",") if e.strip()}
 
 
 @lru_cache

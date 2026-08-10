@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import get_settings
 from models.schemas import HealthResponse
-from routers import ai_chat, netas, stats, users
+from routers import admin, ai_chat, netas, stats, users
 from utils import supabase_client
 
 logging.basicConfig(level=logging.INFO)
@@ -45,6 +45,7 @@ app.include_router(netas.router)
 app.include_router(stats.router)
 app.include_router(ai_chat.router)
 app.include_router(users.router)
+app.include_router(admin.router)
 
 
 @app.get("/", tags=["meta"])

@@ -69,5 +69,28 @@ def get_optional_user(
         return None
 
 
+def get_current_admin(
+    authorization: Annotated[str | None, Header()] = None,
+) -> CurrentUser:
+    """Require a curator. 403 for signed-in users who are not on the list.
+
+    Membership is checked against the email inside the *validated* token, so a
+    caller cannot claim to be someone else. With no ADMIN_EMAILS configured
+    nobody is a curator — the safe default, rather than everybody.
+    """
+    user = get_current_user(authorization)
+    admins = get_settings().admins
+
+    if not admins:
+        logger.warning("admin route called but ADMIN_EMAILS is empty — denying")
+        raise HTTPException(status_code=403, detail="No curators are configured.")
+
+    if not user.email or user.email.lower() not in admins:
+        raise HTTPException(status_code=403, detail="This area is for curators only.")
+
+    return user
+
+
 RequireUser = Annotated[CurrentUser, Depends(get_current_user)]
+RequireAdmin = Annotated[CurrentUser, Depends(get_current_admin)]
 OptionalUser = Annotated[CurrentUser | None, Depends(get_optional_user)]

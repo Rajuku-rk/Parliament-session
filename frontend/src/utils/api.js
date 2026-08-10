@@ -80,4 +80,9 @@ export const api = {
   getScorecard: (netaId, token) => get(`/api/users/scorecard/${netaId}`, undefined, token),
   saveScorecard: (body, token) => put('/api/users/scorecard', body, token),
   deleteScorecard: (netaId, token) => del(`/api/users/scorecard/${netaId}`, token),
+
+  adminWhoami: (token) => get('/api/admin/whoami', undefined, token),
+  adminListMedia: (netaId, token) => get(`/api/admin/media/${netaId}`, undefined, token),
+  adminAddMedia: (body, token) => post('/api/admin/media', body, token),
+  adminDeleteMedia: (id, token) => del(`/api/admin/media/${id}`, token),
 }

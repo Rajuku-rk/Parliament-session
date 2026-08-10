@@ -22,6 +22,8 @@ services:
         sync: false
       - key: MISTRAL_API_KEY
         sync: false
+      - key: ADMIN_EMAILS
+        sync: false
       - key: AI_FREE_QUERIES_PER_DAY
         value: 5
       # Add the real Vercel domain here once the frontend is deployed.

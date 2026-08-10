@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import SearchResults from './pages/SearchResults'
 import NetaProfile from './pages/NetaProfile'
 import Compare from './pages/Compare'
+import AdminMedia from './pages/AdminMedia'
 import About from './pages/About'
 import NotFound from './pages/NotFound'
 import Privacy from './pages/legal/Privacy'
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/search" element={<SearchResults />} />
             <Route path="/neta/:id" element={<NetaProfile />} />
             <Route path="/compare" element={<Compare />} />
+            <Route path="/admin/media" element={<AdminMedia />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy-policy" element={<Privacy />} />
             <Route path="/terms-of-use" element={<Terms />} />
