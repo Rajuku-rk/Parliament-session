@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Scraped output (regenerate, don't commit)
+data/scraped/*
+!data/scraped/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

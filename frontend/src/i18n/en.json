@@ -1,0 +1,101 @@
+{
+  "nav": {
+    "search": "Search",
+    "about": "About",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "language": "हिन्दी",
+    "compare": "Compare"
+  },
+  "home": {
+    "headline": "Check your representative's record",
+    "subhead": "अपने नेता का रिकॉर्ड देखें",
+    "intro": "Attendance, questions asked, declared assets and election history — drawn from official government records, with the source shown against every figure.",
+    "lokSabha": "Lok Sabha",
+    "rajyaSabha": "Rajya Sabha",
+    "mlas": "MLAs",
+    "states": "States covered",
+    "sourcesTitle": "Only official sources",
+    "sourcesBody": "PRS India, Sansad, ECI affidavits — nothing else.",
+    "citedTitle": "Every figure sourced",
+    "citedBody": "No claim appears without a link back to the record it came from.",
+    "neutralTitle": "No opinions",
+    "neutralBody": "NetaTrack publishes data. The conclusions are entirely yours."
+  },
+  "search": {
+    "placeholder": "Search by name or constituency…",
+    "button": "Search",
+    "results": "{{count}} result",
+    "results_plural": "{{count}} results",
+    "none": "No matches",
+    "emptyTitle": "No representatives match this search.",
+    "emptyBody": "Try a different spelling, or clear the filters.",
+    "clear": "Clear",
+    "any": "any",
+    "state": "State",
+    "party": "Party",
+    "house": "House",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "profile": {
+    "back": "Back to search",
+    "house": "House",
+    "termFrom": "Term from",
+    "age": "Age",
+    "education": "Education",
+    "years": "years",
+    "refreshed": "Data last refreshed {{date}}",
+    "tabs": {
+      "overview": "Overview",
+      "parliament": "Parliament",
+      "background": "Assets & background",
+      "promises": "Promises",
+      "media": "Media",
+      "mplads": "MPLADS"
+    },
+    "attendance": "Attendance",
+    "questionsAsked": "Questions asked",
+    "declaredCases": "Declared cases",
+    "declaredAssets": "Declared assets",
+    "notPublished": "Not published",
+    "notTracked": "PRS does not publish attendance or activity counts for this member."
+  },
+  "ai": {
+    "title": "Ask about this record",
+    "subtitle": "Answers come only from the data on this page",
+    "placeholder": "Ask about {{name}}…",
+    "ask": "Ask",
+    "asking": "Asking…",
+    "remaining": "{{count}} of {{limit}} left today",
+    "limitReached": "Daily limit reached",
+    "signInPrompt": "Sign in to ask questions about this representative. Everything else on this page stays open without an account.",
+    "google": "Continue with Google",
+    "emailPlaceholder": "or your email address",
+    "sendLink": "Send link",
+    "checkInbox": "Check your inbox for a sign-in link."
+  },
+  "scorecard": {
+    "title": "Your private scorecard",
+    "subtitle": "Only you can see this. It is never published or shared.",
+    "attendance": "Attendance",
+    "parliament": "Parliament work",
+    "localDev": "Local development",
+    "promises": "Promises kept",
+    "background": "Background",
+    "notes": "Private notes",
+    "notesPlaceholder": "Anything you want to remember about this representative…",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "clear": "Delete my scorecard",
+    "signIn": "Sign in to rate this representative privately."
+  },
+  "common": {
+    "loading": "Loading",
+    "retry": "Try again",
+    "noRecords": "No records in our sources yet.",
+    "sourceNot": "Source not recorded",
+    "source": "Source: {{name}}"
+  }
+}

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Search pages are filter permutations of the same profiles — near-duplicates
+# with no content of their own. The profiles they link to are the pages worth
+# indexing, so crawling is allowed but these URLs are marked noindex in-page.
+Disallow: /search?
+
+Sitemap: https://netatrack.in/sitemap.xml

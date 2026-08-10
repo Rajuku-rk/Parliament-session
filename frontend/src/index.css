@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Restrained navy + amber. NetaTrack is not aligned with any party,
+     so no party colours appear anywhere in the palette. */
+  --color-ink-50: #f4f6fa;
+  --color-ink-100: #e7ebf4;
+  --color-ink-200: #ccd5e6;
+  --color-ink-300: #a7b4d0;
+  --color-ink-400: #7285ad;
+  --color-ink-500: #4f6291;
+  --color-ink-600: #3b4c77;
+  --color-ink-700: #2b3a5e;
+  --color-ink-800: #1e2a4a;
+  --color-ink-900: #141d35;
+
+  --color-accent-100: #fef3c7;
+  --color-accent-500: #d97706;
+  --color-accent-600: #b45309;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-50);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+}

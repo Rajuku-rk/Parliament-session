@@ -1,0 +1,40 @@
+{
+  "national": [
+    { "abbr": "BJP", "name": "Bharatiya Janata Party" },
+    { "abbr": "INC", "name": "Indian National Congress" },
+    { "abbr": "AAP", "name": "Aam Aadmi Party" },
+    { "abbr": "BSP", "name": "Bahujan Samaj Party" },
+    { "abbr": "CPI(M)", "name": "Communist Party of India (Marxist)" },
+    { "abbr": "NPP", "name": "National People's Party" }
+  ],
+  "state": [
+    { "abbr": "SP", "name": "Samajwadi Party", "state": "Uttar Pradesh" },
+    { "abbr": "RLD", "name": "Rashtriya Lok Dal", "state": "Uttar Pradesh" },
+    { "abbr": "RJD", "name": "Rashtriya Janata Dal", "state": "Bihar" },
+    { "abbr": "JD(U)", "name": "Janata Dal (United)", "state": "Bihar" },
+    { "abbr": "TMC", "name": "All India Trinamool Congress", "state": "West Bengal" },
+    { "abbr": "DMK", "name": "Dravida Munnetra Kazhagam", "state": "Tamil Nadu" },
+    { "abbr": "AIADMK", "name": "All India Anna Dravida Munnetra Kazhagam", "state": "Tamil Nadu" },
+    { "abbr": "SHS", "name": "Shiv Sena", "state": "Maharashtra" },
+    { "abbr": "SHS(UBT)", "name": "Shiv Sena (Uddhav Balasaheb Thackeray)", "state": "Maharashtra" },
+    { "abbr": "NCP", "name": "Nationalist Congress Party", "state": "Maharashtra" },
+    { "abbr": "NCP(SP)", "name": "Nationalist Congress Party (Sharadchandra Pawar)", "state": "Maharashtra" },
+    { "abbr": "TDP", "name": "Telugu Desam Party", "state": "Andhra Pradesh" },
+    { "abbr": "YSRCP", "name": "YSR Congress Party", "state": "Andhra Pradesh" },
+    { "abbr": "JSP", "name": "Jana Sena Party", "state": "Andhra Pradesh" },
+    { "abbr": "BRS", "name": "Bharat Rashtra Samithi", "state": "Telangana" },
+    { "abbr": "AIMIM", "name": "All India Majlis-e-Ittehadul Muslimeen", "state": "Telangana" },
+    { "abbr": "BJD", "name": "Biju Janata Dal", "state": "Odisha" },
+    { "abbr": "JMM", "name": "Jharkhand Mukti Morcha", "state": "Jharkhand" },
+    { "abbr": "SAD", "name": "Shiromani Akali Dal", "state": "Punjab" },
+    { "abbr": "JD(S)", "name": "Janata Dal (Secular)", "state": "Karnataka" },
+    { "abbr": "IUML", "name": "Indian Union Muslim League", "state": "Kerala" },
+    { "abbr": "CPI", "name": "Communist Party of India", "state": "Kerala" },
+    { "abbr": "JKNC", "name": "Jammu & Kashmir National Conference", "state": "Jammu and Kashmir" },
+    { "abbr": "JKPDP", "name": "Jammu & Kashmir Peoples Democratic Party", "state": "Jammu and Kashmir" },
+    { "abbr": "AGP", "name": "Asom Gana Parishad", "state": "Assam" },
+    { "abbr": "AIUDF", "name": "All India United Democratic Front", "state": "Assam" },
+    { "abbr": "SKM", "name": "Sikkim Krantikari Morcha", "state": "Sikkim" },
+    { "abbr": "IND", "name": "Independent" }
+  ]
+}

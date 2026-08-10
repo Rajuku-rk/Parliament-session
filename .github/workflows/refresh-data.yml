@@ -1,0 +1,100 @@
+# Automatic data refresh.
+#
+# Nobody updates NetaTrack by hand. These schedules re-scrape each source and
+# reload it, on the cadence the data actually changes:
+#
+#   attendance  daily    PRS updates while Parliament sits
+#   debates     weekly   new sittings appear in the official record
+#   affidavits  monthly  assets and declared cases change only at an election
+#   ids         monthly  the roster changes on by-elections
+#
+# Runs on GitHub Actions rather than an always-on worker: nothing needs to stay
+# running between refreshes, and Render's free tier has no worker. Each job
+# scrapes and then loads in one process — if the scrape fails the load never
+# runs, so a truncated scrape cannot overwrite good data.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL            https://<project>.supabase.co
+#   SUPABASE_SERVICE_KEY    the service_role key
+name: Refresh NetaTrack data
+
+on:
+  schedule:
+    - cron: '0 21 * * *'    # daily   02:30 IST — attendance
+    - cron: '0 20 * * 0'    # Sunday  01:30 IST — debates
+    - cron: '0 22 1 * *'    # 1st     03:30 IST — affidavits + ids
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'attendance | debates | affidavits | ids | all'
+        required: true
+        default: attendance
+
+concurrency:
+  # Never let two refreshes write to the same tables at once.
+  group: netatrack-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # A full PRS pass honours a 10s crawl delay across 544 profiles.
+    timeout-minutes: 330
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+
+      - name: Pick the job
+        id: pick
+        run: |
+          case "${{ github.event.inputs.job }}${{ github.event.schedule }}" in
+            attendance|debates|affidavits|ids|all) job="${{ github.event.inputs.job }}" ;;
+            "0 20 * * 0") job=debates ;;
+            "0 22 1 * *") job=affidavits ;;
+            *)            job=attendance ;;
+          esac
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+          echo "Running job: $job"
+
+      - name: Refresh
+        working-directory: backend
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ENVIRONMENT: production
+        run: python -m scrapers.refresh --job "${{ steps.pick.outputs.job }}"
+
+      - name: Also refresh member ids on the monthly run
+        if: steps.pick.outputs.job == 'affidavits'
+        working-directory: backend
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ENVIRONMENT: production
+        run: python -m scrapers.refresh --job ids
+
+      - name: Keep the scraped snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraped-${{ steps.pick.outputs.job }}-${{ github.run_id }}
+          path: data/scraped/*.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Report failure
+        if: failure()
+        run: |
+          echo "::error::Refresh '${{ steps.pick.outputs.job }}' failed. \
+          The database still holds the previous data — the loader only runs \
+          after a successful scrape. Check the log above before re-running."

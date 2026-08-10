@@ -1,0 +1,29 @@
+# Render blueprint for the NetaTrack API.
+# Render → New → Blueprint → point at this repo.
+# SUPABASE_SERVICE_KEY is marked sync:false so it is never stored in git —
+# set it by hand in the Render dashboard.
+services:
+  - type: web
+    name: netatrack-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      - key: SUPABASE_URL
+        value: https://yumwfnxgncmctsyqqddx.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: AI_FREE_QUERIES_PER_DAY
+        value: 5
+      # Add the real Vercel domain here once the frontend is deployed.
+      - key: ALLOWED_ORIGINS
+        value: https://netatrack.vercel.app
